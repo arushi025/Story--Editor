@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Card</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Card Cover Page -->
+    <section id="cover" class="scene active">
+        <div class="confetti"></div>
+        <div class="balloon balloon-left">🎈</div>
+        <div class="balloon balloon-right">🎈</div>
+        <div class="card-cover">
+            <h1 class="birthday-title">Happy Birthday</h1>
+            <p class="subtitle">A special card just for you</p>
+            <button class="open-card-btn" onclick="nextScene()">Open Card 💌</button>
+        </div>
+        <div class="floating-hearts">💕</div>
+    </section>
+
+    <!-- Scene 1: Inside of Card -->
+    <section id="scene1" class="scene">
+        <div class="scene-content">
+            <div class="character girl" id="girl">
+                <div class="person">👧</div>
+                <div class="gift" id="gift">🎁</div>
+                <p class="character-label">Sarah</p>
+            </div>
+            <div class="character boy" id="boy">
+                <div class="person">👦</div>
+                <p class="character-label">Alex</p>
+            </div>
+            <div class="scene-text">
+                <p>A special moment...</p>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 2: Birthday Cake & Wishes -->
+    <section id="scene2" class="scene">
+        <div class="cake-scene">
+            <h2 class="scene-title">Make a Wish! 🎂</h2>
+            <div class="birthday-cake" id="cake">
+                <div class="cake-base">🎂</div>
+                <div class="candles" id="candles">
+                    <div class="candle" onclick="blowCandle(0)">🕯️</div>
+                    <div class="candle" onclick="blowCandle(1)">🕯️</div>
+                    <div class="candle" onclick="blowCandle(2)">🕯️</div>
+                    <div class="candle" onclick="blowCandle(3)">🕯️</div>
+                    <div class="candle" onclick="blowCandle(4)">🕯️</div>
+                </div>
+            </div>
+            <p class="instruction">Click on each candle to blow it out!</p>
+            <div class="wish-message" id="wishMessage">
+                <p>✨ Your wishes are coming true! ✨</p>
+            </div>
+        </div>
+        <button class="next-btn" id="cake-next" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 3: Envelope Opens -->
+    <section id="scene3" class="scene">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <p class="click-hint">Click to open</p>
+            </div>
+            <div class="letter" id="letter">
+                <div class="letter-content">
+                    <h3>My Dearest Friend,</h3>
+                    <p>Happy Birthday to the person who's captured my heart in ways I never imagined! Your smile lights up every room you enter, and your kindness touches everyone around you.</p>
+                    <p>On this special day, I want you to know how grateful I am to have you in my life. You bring joy, laughter, and so much love into every moment we share.</p>
+                    <p>May this new year of your life be filled with adventures, dreams coming true, and happiness as unique as you are.</p>
+                    <p class="signature">With all my love,<br>💕 Always yours</p>
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" id="scene3-next" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 4: Stargazing Together -->
+    <section id="scene4" class="scene stargazing-scene">
+        <div class="night-sky" id="nightSky">
+            <div class="moon">🌙</div>
+            <div class="stars"></div>
+        </div>
+        <div class="couple-stargazing">
+            <div class="girl-star">👧</div>
+            <div class="boy-star">👦</div>
+        </div>
+        <div class="constellation-area" id="constellationArea">
+            <p class="instruction">Click on the sky to create your own constellation! ✨</p>
+            <canvas id="constellationCanvas"></canvas>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 5: Photo Memories -->
+    <section id="scene5" class="scene">
+        <div class="flower flower-top-left">🌹</div>
+        <div class="flower flower-top-right">🌹</div>
+        <h2 class="memories-title">Our Beautiful Memories</h2>
+        <div class="photo-grid">
+            <div class="photo-item">
+                <div class="photo">🎬</div>
+                <p class="photo-caption">Our first movie</p>
+            </div>
+            <div class="photo-item">
+                <div class="photo">⭐</div>
+                <p class="photo-caption">Laughing under stars</p>
+            </div>
+            <div class="photo-item">
+                <div class="photo">☕</div>
+                <p class="photo-caption">Cafe moments</p>
+            </div>
+        </div>
+        <div class="flower flower-bottom-left">🌹</div>
+        <div class="flower flower-bottom-right">🌹</div>
+        <button class="next-btn" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 6: Dance Under the Moon -->
+    <section id="scene6" class="scene dance-scene">
+        <div class="dance-bg">
+            <div class="big-moon">🌕</div>
+            <div class="music-notes" id="musicNotes"></div>
+        </div>
+        <div class="dancing-couple" id="dancingCouple">
+            <div class="dancer girl-dance">💃</div>
+            <div class="dancer boy-dance">🕺</div>
+        </div>
+        <div class="dance-controls">
+            <button class="dance-btn" onclick="startDance()">Start Dancing 🎵</button>
+            <p class="dance-instruction">Let the music move your hearts!</p>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 7: Time Capsule -->
+    <section id="scene7" class="scene time-capsule-scene">
+        <h2 class="scene-title">Our Time Capsule 📦</h2>
+        <div class="capsule-area">
+            <div class="memory-items" id="memoryItems">
+                <div class="memory-item" draggable="true" data-memory="photo">📷</div>
+                <div class="memory-item" draggable="true" data-memory="letter">💌</div>
+                <div class="memory-item" draggable="true" data-memory="flower">🌹</div>
+                <div class="memory-item" draggable="true" data-memory="ring">💍</div>
+                <div class="memory-item" draggable="true" data-memory="heart">❤️</div>
+            </div>
+            <div class="time-capsule" id="timeCapsule">
+                <div class="capsule-box">📦</div>
+                <p class="capsule-instruction">Drag memories into the time capsule!</p>
+            </div>
+            <div class="buried-capsule" id="buriedCapsule">
+                <div class="ground">🌱</div>
+                <p>Memories safely buried for the future! 🌟</p>
+            </div>
+        </div>
+        <button class="next-btn" id="capsule-next" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 8: Fireworks Celebration -->
+    <section id="scene8" class="scene fireworks-scene">
+        <div class="celebration-bg">
+            <canvas id="fireworksCanvas"></canvas>
+        </div>
+        <div class="celebration-couple">
+            <div class="celebrating girl-celebrate">🙋‍♀️</div>
+            <div class="celebrating boy-celebrate">🙋‍♂️</div>
+        </div>
+        <div class="celebration-text">
+            <h2>Let's Celebrate! 🎆</h2>
+            <p class="instruction">Click anywhere to launch fireworks!</p>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Continue →</button>
+    </section>
+
+    <!-- Scene 9: Sunset Farewell -->
+    <section id="scene9" class="scene sunset-scene">
+        <div class="sunset-bg"></div>
+        <div class="couple" id="couple">
+            <div class="girl-sunset">👧</div>
+            <div class="boy-sunset">👦</div>
+        </div>
+        <div class="sunset-message">
+            <p>Made with Love 💌</p>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Final Message →</button>
+    </section>
+
+    <!-- Back Cover -->
+    <section id="backcover" class="scene">
+        <div class="back-cover-content">
+            <div class="final-photo">📸</div>
+            <h2 class="final-title">Thank you for being you.</h2>
+            <p class="final-message">Every moment with you is a treasure. Here's to many more birthdays together!</p>
+            <div class="hearts-decoration">💕 💖 💕</div>
+            <button class="restart-btn" onclick="restartCard()">View Card Again</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
